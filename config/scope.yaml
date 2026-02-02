@@ -1,0 +1,33 @@
+# SecCode Agent Scope Configuration
+# This file defines the authorized assessment targets
+
+scope:
+  name: "Example Lab Assessment"
+  description: "Authorized security assessment of lab environment"
+  
+  # Whitelisted targets - ONLY these can be scanned
+  targets:
+    - ip: "127.0.0.1"
+      ports: [22, 80, 443, 8080]
+      description: "Localhost testing"
+    
+    # Add your targets here:
+    # - ip: "192.168.1.0/24"
+    #   ports: [22, 80, 443]
+    # - domain: "testlab.local"
+
+  # Explicitly excluded targets (never scan these)
+  exclusions:
+    - "192.168.1.1"  # Default gateway
+    - "10.0.0.1"
+
+# Assessment configuration
+assessment:
+  max_steps: 100
+  command_timeout: 300  # seconds
+  parallel_scans: false
+  
+# Authorization requirement
+authorization:
+  required: true
+  file: "authorization.yaml"

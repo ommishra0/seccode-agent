@@ -1,0 +1,43 @@
+# SecCode Agent Authorization File
+# This file proves you have authorization to perform the assessment
+
+authorization:
+  # Person/Entity authorizing the assessment
+  authorizer:
+    name: "John Doe"
+    title: "Security Manager"
+    organization: "Example Corp"
+    email: "john.doe@example.com"
+  
+  # Assessment details
+  assessment:
+    name: "Lab Security Assessment"
+    start_date: "2026-02-02"
+    end_date: "2026-02-09"
+    type: "penetration_test"
+  
+  # Authorized scope
+  authorized_targets:
+    - "127.0.0.1"
+    # Add your authorized targets here
+  
+  # Assessment limitations
+  limitations:
+    - "No denial of service attacks"
+    - "No data exfiltration"
+    - "No social engineering"
+    - "Business hours only (9 AM - 6 PM)"
+  
+  # Emergency contacts
+  emergency_contact:
+    name: "Security Team"
+    phone: "+1-555-0100"
+    email: "security@example.com"
+  
+  # Digital signature (for verification)
+  signature:
+    signed_by: "authorizer"
+    date: "2026-02-02"
+    hash: "sha256:placeholder"
+
+# IMPORTANT: Keep this file secure and do not share publicly

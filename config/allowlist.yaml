@@ -1,0 +1,99 @@
+# SecCode Agent Command Allowlist/Denylist
+# Safety configuration for command execution
+
+# Allowed commands - ONLY these can be executed
+allowed_commands:
+  # Network reconnaissance
+  - nmap
+  - ping
+  - traceroute
+  - dig
+  - nslookup
+  - host
+  - whois
+  
+  # Web scanning
+  - nikto
+  - gobuster
+  - dirb
+  - whatweb
+  - wpscan
+  - curl
+  - wget
+  
+  # Information gathering
+  - searchsploit
+  - theHarvester
+  - sublist3r
+  
+  # Analysis tools
+  - grep
+  - awk
+  - sed
+  - cat
+  - head
+  - tail
+  - wc
+  - sort
+  - uniq
+  
+  # Metasploit (check modules only)
+  - msfconsole
+
+# Explicitly denied commands - NEVER execute
+denied_commands:
+  - rm
+  - rmdir
+  - dd
+  - mkfs
+  - fdisk
+  - parted
+  - shred
+  - chmod
+  - chown
+  - passwd
+  - useradd
+  - userdel
+  - shutdown
+  - reboot
+  - init
+
+# Denied patterns in command arguments
+denied_patterns:
+  # Destructive patterns
+  - "rm -rf"
+  - "rm -r"
+  - ">/dev/sd"
+  - ">/dev/nvme"
+  
+  # Reverse shells
+  - "nc -e"
+  - "nc -c"
+  - "/bin/bash -i"
+  - "/bin/sh -i"
+  - "bash -i >&"
+  - "python -c 'import socket"
+  - "python3 -c 'import socket"
+  - "perl -e 'use Socket"
+  - "ruby -rsocket"
+  
+  # Data exfiltration
+  - "| base64"
+  - "| curl"
+  - "| wget"
+  - "| nc "
+  
+  # Privilege escalation attempts
+  - "sudo"
+  - "su -"
+  - "pkexec"
+
+# Metasploit restrictions
+metasploit:
+  allowed_modules:
+    - "auxiliary/scanner/"
+    - "auxiliary/gather/"
+  denied_modules:
+    - "exploit/"
+    - "payload/"
+    - "post/"

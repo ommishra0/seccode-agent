@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Config with secrets
+.seccode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Reports (generated)
+reports/*.md
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
